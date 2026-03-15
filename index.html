@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+background: #f5f7fa;
+color: #1e293b;
+line-height: 1.5;
+min-height: 100vh;
+padding: 40px 20px;
+}
+
+.container {
+max-width: 1100px;
+margin: 0 auto;
+}
+
+h1, h2 {
+color: #0f172a;
+}
+
+.inputs-section {
+background: white;
+border-radius: 12px;
+padding: 32px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+margin-bottom: 40px;
+}
+
+.form-group {
+margin-bottom: 24px;
+}
+
+label {
+display: block;
+margin-bottom: 8px;
+font-weight: 500;
+color: #334155;
+}
+
+input[type="number"],
+input[type="text"],
+input[type="month"] {
+width: 100%;
+padding: 12px 16px;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+font-size: 16px;
+}
+
+input:focus {
+outline: none;
+border-color: #3b82f6;
+box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+.cta-button {
+background: #2563eb;
+color: white;
+border: none;
+padding: 14px 32px;
+font-size: 17px;
+font-weight: 600;
+border-radius: 8px;
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.cta-button:hover {
+background: #1d4ed8;
+}
+
+/* ── Modal ─────────────────────────────────────────────── */
+.modal {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.55);
+z-index: 2000;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+.modal-content {
+background: white;
+border-radius: 16px;
+width: 100%;
+max-width: 480px;
+padding: 32px;
+position: relative;
+box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+from { transform: scale(0.82) translateY(30px); opacity: 0; }
+to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.close-button {
+position: absolute;
+top: 16px;
+right: 20px;
+font-size: 36px;
+font-weight: 300;
+color: #94a3b8;
+cursor: pointer;
+line-height: 1;
+}
+
+.close-button:hover {
+color: #334155;
+}
+
+.status {
+font-size: 1.65rem;
+font-weight: 700;
+margin: 20px 0 16px;
+min-height: 2.2rem;
+}
+
+.status.ready { color: #16a34a; }
+.status.deposit { color: #ea580c; }
+.status.afford { color: #c2410c; }
+.status.progress { color: #dc2626; }
+
+.progress-line {
+font-size: 1.18rem;
+font-weight: 600;
+margin: 16px 0;
+color: #1e293b;
+}
+
+.highlight {
+font-size: 1.5rem;
+font-weight: 700;
+color: #16a34a;
+margin: 24px 0;
+text-align: center;
+}
+
+.actions {
+margin-top: 28px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.secondary-btn {
+background: #eff6ff;
+color: #1d4ed8;
+border: none;
+padding: 14px;
+font-size: 15px;
+font-weight: 600;
+border-radius: 8px;
+cursor: pointer;
+}
+
+.secondary-btn:hover {
+background: #dbeafe;
+}
+
+@media (max-width: 640px) {
+.inputs-section { padding: 24px; }
+.modal-content { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="inputs-section">
+<h2>Tell us a bit about your situation</h2>
+<p style="color:#64748b; margin:8px 0 32px 0;">
+We'll use this to give you a general readiness estimate.
+</p>
+
+<div class="form-group">
+<label>Your annual income</label>
+<input type="number" id="income" placeholder="£" min="0">
+</div>
+
+<div class="form-group">
+<label>Savings / deposits so far</label>
+<input type="number" id="savings" placeholder="£" min="0">
+</div>
+
+<div class="form-group">
+<label>Your target property price</label>
+<input type="number" id="propertyPrice" placeholder="£" min="0">
+</div>
+
+<div class="form-group">
+<label>Monthly credits or loan payments (£ if none)</label>
+<input type="number" id="obligations" placeholder="£" min="0" value="0">
+</div>
+
+<div class="form-group">
+<label>Your Target Location (optional)</label>
+<input type="text" id="location" placeholder="e.g. London" value="London">
+</div>
+
+<div class="form-group">
+<label>Rough buying timeframe (optional)</label>
+<input type="month" id="timeframe">
+</div>
+
+<button class="cta-button" id="seeEstimate">See my estimate</button>
+</div>
+
+</div>
+
+<!-- Modal -->
+<div id="resultModal" class="modal">
+<div class="modal-content">
+<span id="closeModal" class="close-button">×</span>
+
+<h2>Your Home Readiness Estimate</h2>
+
+<div id="readinessStatus" class="status">Calculating...</div>
+
+<div class="progress-line">
+<span id="savedAmount">£0</span> saved /
+<span id="depositNeeded">£0</span> needed
+</div>
+
+<div id="monthsToSave" class="highlight">— Months to Save</div>
+
+<div id="timeframeDisplay" style="text-align:center; color:#64748b; margin:16px 0;">
+My timeframe
+</div>
+
+<div class="actions">
+<button class="secondary-btn">Set monthly saving plan</button>
+<button class="secondary-btn">Review area/postcode preferences</button>
+</div>
+</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const btnSeeEstimate = document.getElementById('seeEstimate');
+const modal = document.getElementById('resultModal');
+const closeBtn = document.getElementById('closeModal');
+
+const inputs = {
+income: document.getElementById('income'),
+savings: document.getElementById('savings'),
+propertyPrice: document.getElementById('propertyPrice'),
+obligations: document.getElementById('obligations'),
+};
+
+const outputs = {
+status: document.getElementById('readinessStatus'),
+saved: document.getElementById('savedAmount'),
+needed: document.getElementById('depositNeeded'),
+months: document.getElementById('monthsToSave'),
+timeframeText: document.getElementById('timeframeDisplay'),
+};
+
+// ── Rules (customize these) ────────────────────────────────
+const RULES = {
+typicalDepositPercent: 0.10, // most common target
+minDepositPercent: 0.05,
+incomeMultiple: 4.5, // conservative stress test
+monthlySaveRate: 0.20, // assumed % of take-home
+};
+
+function calculateAndShow() {
+const income = Number(inputs.income.value) || 0;
+const savings = Number(inputs.savings.value) || 0;
+const targetPrice = Number(inputs.propertyPrice.value) || 0;
+const obligations = Number(inputs.obligations.value) || 0;
+
+if (targetPrice <= 0) {
+outputs.status.textContent = "Please enter your target property price";
+outputs.status.className = "status progress";
+outputs.saved.textContent = "£0";
+outputs.needed.textContent = "£0";
+outputs.months.textContent = "—";
+modal.style.display = 'flex';
+return;
+}
+
+// Deposit target (use typical 10%, but never below 5%)
+const depositNeeded = Math.max(
+targetPrice * RULES.minDepositPercent,
+targetPrice * RULES.typicalDepositPercent
+);
+
+outputs.saved.textContent = "£" + savings.toLocaleString();
+outputs.needed.textContent = "£" + Math.round(depositNeeded).toLocaleString();
+
+// Very rough affordability check
+const monthlyTakeHome = (income * 0.70) / 12; // ~after tax & NI
+const maxMonthlyPayment = monthlyTakeHome - obligations;
+const maxBorrow = maxMonthlyPayment * 12 * RULES.incomeMultiple;
+const canAfford = (savings + maxBorrow) >= targetPrice;
+
+// Status message & color
+if (savings >= depositNeeded && canAfford) {
+outputs.status.textContent = "You're home-ready!";
+outputs.status.className = "status ready";
+} else if (savings >= depositNeeded) {
+outputs.status.textContent = "Deposit ready – check affordability";
+outputs.status.className = "status deposit";
+} else if (canAfford) {
+outputs.status.textContent = "Likely affordable – save more deposit";
+outputs.status.className = "status afford";
+} else {
+outputs.status.textContent = "Keep saving – you're on the way!";
+outputs.status.className = "status progress";
+}
+
+// Months to save remaining deposit
+const remaining = Math.max(0, depositNeeded - savings);
+if (remaining <= 0) {
+outputs.months.textContent = "Deposit goal reached!";
+} else {
+const monthlySave = Math.max(100, monthlyTakeHome * RULES.monthlySaveRate);
+const months = Math.ceil(remaining / monthlySave);
+outputs.months.textContent = `${months} Month${months === 1 ? '' : 's'} to Save`;
+}
+
+modal.style.display = 'flex';
+}
+
+// ── Events ─────────────────────────────────────────────────
+btnSeeEstimate.addEventListener('click', calculateAndShow);
+
+closeBtn.addEventListener('click', () => {
+modal.style.display = 'none';
+});
+
+modal.addEventListener('click', (e) => {
+if (e.target === modal) modal.style.display = 'none';
+});
+
+document.addEventListener('keydown', (e) => {
+if (e.key === 'Escape' && modal.style.display === 'flex') {
+modal.style.display = 'none';
+}
+});
+});
+</script>
+
+</body>
+</html>
