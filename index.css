@@ -1,0 +1,42 @@
+.box{
+    width: 200px;
+    height: 200px;
+    background-color: aqua;
+}
+#countlabel{
+    display: block;
+    text-align: center;
+    font-size: 10em;
+}
+#btncontainer{
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+#decreasebtn{
+   font-size: 1.5em;
+   padding: 10px 20px;
+   background-color: hsl(214, 100%, 74%);
+    border-radius: 10px;
+    cursor: pointer;
+}
+#resetbtn{
+   font-size: 1.5em;
+    padding: 10px 20px;
+     border-radius: 10px;
+    cursor: pointer;
+    background-color: hsl(214, 100%, 74%);
+}
+#increasebtn{
+     padding: 10px 20px; 
+    font-size: 1.5em;
+    background-color: hsl(214, 100%, 74%);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#mybtn{
+    background-color: hsl(214, 100%, 74%);
+    font-size: 2rem;
+}

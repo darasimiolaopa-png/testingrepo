@@ -1,0 +1,138 @@
+Css                                                                                                                                                                                                    *{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html{
+    font-size: 62.5%;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(to right, #ADD8E6, #00008B);
+    background-size: 400% 400%;
+    animation: movement 8s ease infinite alternate;
+}
+@keyframes movement {
+    0%{ background-position: 0% 0%;}
+    50%{ background-position: 50% 50%;}
+    100%{ background-position: 100% 100%;}
+}
+.section1 > h1{
+    display: flex;
+    justify-content: center;
+    color: white;
+    padding-bottom: 1.5rem;
+    font-size: 3rem;
+    text-align: center;
+}
+@media(max-width: 700px){
+    .section1 > h1{
+   font-size: 2.5rem;
+    }
+}
+.container{
+   background-color: rgba(108, 137, 223, 0.462);
+   padding: 10rem 10rem;
+   font-size: 2.5rem;
+   box-shadow: 0 4px 8px 3px rgba(0, 0, 0, 0, 0.2);
+   border-radius: 20px;
+   line-height: 2;
+   color: rgba(255, 255, 255, 0.837);
+}
+@media(max-width: 700px){
+    .container{
+       width: 50rem;
+    }
+}
+@media(max-width: 500px){
+    .container{
+       width: 40rem;
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       justify-content: center;
+       margin: auto;
+    }
+}
+.container > input{
+    width: 35rem;
+    height: 3.5rem;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+ @media(max-width: 700px){
+    .container > input{
+       display: flex;
+       justify-content: left;
+       align-items: left;
+       width: 30rem;
+    }
+}
+ @media(max-width: 500px){
+    .container > input{
+       display: flex;
+       justify-content: left;
+       align-items: left;
+       width: 25rem;
+    }
+}
+ @media(max-width: 700px){
+    .container > h3{
+      font-size: 2.5rem;
+    }
+}
+ @media(max-width: 500px){
+    .container > h3{
+      font-size: 2rem;
+    }
+}
+.buttons{
+    display: flex;
+    justify-content: center;
+    padding-top: 1.5rem;
+    gap: 1.5rem;
+}
+ @media(max-width: 700px){
+    .buttons{
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+    }
+}
+.buttons > button{
+    font-size: 1.5rem;
+    width: 10rem;
+    height: 2.5rem;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+#guessbtn{
+    background-color: rgba(132, 225, 132, 0.36);
+}
+#guessbtn:hover{
+   background-color: green;
+   transition: 0.5s ease-out;
+   color: white;
+   width: 15rem;
+   height: 3rem;
+}
+#newgamebtn{
+    background-color: rgba(225, 132, 132, 0.36);
+}
+#newgamebtn:hover{
+   background-color: rgb(128, 0, 0);
+   transition: 0.5s ease-out;
+   color: white;
+   width: 15rem;
+   height: 3rem;
+}
+#message{
+    display: flex;
+    justify-content: center;
+}
